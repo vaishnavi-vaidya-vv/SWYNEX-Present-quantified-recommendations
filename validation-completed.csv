@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"ORD-0015 (qty=6, unit_price=80.00, unit_cost=55.84) yields Revenue=480.00, Cost=335.04, GP=144.96, Margin=30.20%","Revenue=480.00, Cost=335.04, GP=144.96, Margin=30.20%",Pass,Verified in Python against retail-sales-cleaned.csv
+T02,Missing or empty input,"Deduplicated rows with missing unit_price (e.g., ORD-0149) are excluded from financial KPI totals",8 deduplicated rows with NaN unit_price excluded; 492 valid rows retained,Pass,Missing-value audit count: 500 deduplicated -> 492 valid rows
+T03,Constraint violation,Exact duplicate rows are removed and non-ISO dates (invalid-date) are flagged as NaT,25 exact duplicates removed; 10 invalid-date rows coerced to NaT,Pass,"Deduplication check (525 -> 500) and pd.to_datetime(errors=""coerce"") audit"
